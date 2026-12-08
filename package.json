@@ -1,6 +1,6 @@
 {
   "name": "contains-vowels",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "🗣️ NPM Package to check if string contains vowels",
   "main": "index.js",
   "module": "index.js",
@@ -12,6 +12,19 @@
   },
   "scripts": {
     "test": "jest --verbose"
+  },
+  "jest": {
+    "collectCoverage": true,
+    "collectCoverageFrom": ["index.js"],
+    "coverageReporters": ["text"],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   },
   "keywords": [
     "vowels",

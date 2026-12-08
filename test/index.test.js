@@ -1,14 +1,21 @@
 const containsVowels = require('../index');
 
 describe('containsVowels', () => {
+    it('Should expose the same function as the default export', () => {
+        expect(containsVowels.default).toBe(containsVowels);
+    });
+
+    it.each([...'aeiouAEIOU'])('Should detect the vowel %s', (vowel) => {
+        expect(containsVowels(vowel)).toBe(true);
+    });
+
     it('Should return true for strings containing vowels', () => {
         expect(containsVowels('hello')).toBe(true);
         expect(containsVowels('programming')).toBe(true);
-        expect(containsVowels('AEIOU')).toBe(true);
-        expect(containsVowels('rhythm')).toBe(false);
     });
 
     it('Should return false for strings with no vowels', () => {
+        expect(containsVowels('rhythm')).toBe(false);
         expect(containsVowels('crypt')).toBe(false);
         expect(containsVowels('nth')).toBe(false);
     });

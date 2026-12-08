@@ -1,6 +1,6 @@
 /**
  *  contains-vowels - 🗣️ Checks if a string contains vowels
- *  @version: v1.1.6
+ *  @version: v1.1.7
  *  @link: https://github.com/tutyamxx/contains-vowels
  *  @license: MIT
  **/
@@ -17,7 +17,7 @@
  * containsVowels(""); // false
  * containsVowels(123); // false
  */
-const containsVowels = (paramString) => (typeof paramString === 'string' && paramString.length > 0) ? /[aeiou]/i.test(paramString) : false;
+const containsVowels = (paramString) => typeof paramString === 'string' && /[aeiou]/i.test(paramString);
 
 // --| CommonJS export
 module.exports = containsVowels;
